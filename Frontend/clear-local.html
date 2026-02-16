@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Local Storage</title>
+</head>
+<body>
+    <h2>Clearing Local Storage...</h2>
+    <script>
+        localStorage.removeItem('cosmeticStoreUsers');
+        localStorage.removeItem('cosmeticStoreCurrentUser');
+        localStorage.removeItem('currentUser');
+        localStorage.clear();
+        document.body.innerHTML = '<h2 style="color: green;">✅ Local Storage Cleared!</h2><p>You can close this tab now.</p>';
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Bill Test</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <button onclick="generateTestPDF()">Generate Test PDF Bill</button>
+    
+    <div id="billContent" style="display: none;">
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: white;">
+            <div style="text-align: center; margin-bottom: 30px; border-bottom: 3px solid #B76E79; padding-bottom: 20px;">
+                <h1 style="color: #B76E79; margin: 0; font-size: 28px;">COSMETIC STORE</h1>
+                <p style="color: #8B4C5C; margin: 5px 0; font-style: italic;">Premium Beauty Products</p>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+                <div>
+                    <h3 style="color: #B76E79; margin: 0 0 10px 0;">INVOICE</h3>
+                    <p style="margin: 5px 0;"><strong>Bill No:</strong> BILL123456789</p>
+                    <p style="margin: 5px 0;"><strong>Date:</strong> 16/12/2024</p>
+                </div>
+                <div style="text-align: right;">
+                    <h4 style="color: #B76E79; margin: 0 0 10px 0;">Bill To:</h4>
+                    <p style="margin: 5px 0;"><strong>Test Customer</strong></p>
+                    <p style="margin: 5px 0;">9876543210</p>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 30px; padding: 15px; background: #f9f9f9; border-radius: 8px;">
+                <h4 style="color: #B76E79; margin: 0 0 10px 0;">Delivery Address:</h4>
+                <p style="margin: 5px 0;">123 Test Street</p>
+                <p style="margin: 5px 0;">Test City, Test State - 123456</p>
+            </div>
+            
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                <thead>
+                    <tr style="background: #B76E79; color: white;">
+                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Item</th>
+                        <th style="padding: 12px; text-align: center; border: 1px solid #ddd;">Qty</th>
+                        <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">Price</th>
+                        <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;">PERFUME</td>
+                        <td style="padding: 12px; text-align: center; border: 1px solid #ddd;">1</td>
+                        <td style="padding: 12px; text-align: right; border: 1px solid #ddd;">₹7600</td>
+                        <td style="padding: 12px; text-align: right; border: 1px solid #ddd;">₹7600</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;">LIPSTICK</td>
+                        <td style="padding: 12px; text-align: center; border: 1px solid #ddd;">2</td>
+                        <td style="padding: 12px; text-align: right; border: 1px solid #ddd;">₹1800</td>
+                        <td style="padding: 12px; text-align: right; border: 1px solid #ddd;">₹3600</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="text-align: right; margin-bottom: 30px;">
+                <div style="display: inline-block; background: #B76E79; color: white; padding: 15px 25px; border-radius: 8px;">
+                    <h3 style="margin: 0; font-size: 20px;">Total: ₹11200</h3>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #B76E79;">
+                <p style="color: #B76E79; font-weight: bold; margin: 0;">Thank you for shopping with us!</p>
+                <p style="color: #8B4C5C; margin: 5px 0; font-size: 14px;">For support: mohamedsafwaan40@gmail.com | 9940342407</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function generateTestPDF() {
+            const { jsPDF } = window.jspdf;
+            const billElement = document.getElementById('billContent');
+            
+            // Show the element temporarily
+            billElement.style.display = 'block';
+            
+            try {
+                const canvas = await html2canvas(billElement, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff'
+                });
+                
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                
+                const imgWidth = 210;
+                const pageHeight = 295;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+                pdf.save('test_bill.pdf');
+                
+                alert('PDF generated successfully!');
+            } catch (error) {
+                console.error('PDF generation failed:', error);
+                alert('PDF generation failed: ' + error.message);
+            } finally {
+                billElement.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>www.ecommerce.com</title>
+
+    <style>
+        body {
+            background-color: #F9E3E8;
+        }
+        header, footer {
+            background-color: #B76E79;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        button {
+            background-color: #B76E79;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #a4616c;
+        }
+        .roundbox {
+            border: 2px solid #B76E79;
+            border-radius: 10px;
+            padding: 15px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .product-name {
+            color: #B76E79;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .top-navbar {
+            background-color: #8B4C5C;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 2000;
+        }
+        .top-navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            text-align: right;
+            padding-right: 50px;
+        }
+        .top-navbar li {
+            display: inline;
+            margin-left: 30px;
+        }
+        .top-navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .top-navbar a:hover {
+            color: lightgreen;
+        }
+        .roundbox img {
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .roundbox img:hover {
+            transform: scale(1.1);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="top-navbar">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+    </ul>
+</nav>
+
+<header style="position:fixed; top:51px; left:0; width:100%; z-index:1000;">
+    <h2><b>COSMETIC PRODUCTS</b></h2>
+</header>
+
+<br><br><br><br><br><br>
+
+<hr>
+<br>
+<center>
+    <h3><i>Welcome to our simple cosmetic store!!</i></h3>
+    <h4><i><mark>Your simple online shop for beauty and skincare products</mark></i></h4>
+</center>
+
+<br><br>
+
+<center><h3><b>MEN COSMETICS</b></h3></center>
+<div style="display:flex; justify-content:center; gap:50px;">
+    <a href="perfume.html" class="clickable">
+        <div class="roundbox">
+            <img src="perfume.png.jfif" alt="perfume image" width="200">
+            <div class="product-name">PERFUME</div>
+        </div>
+    </a>
+    <a href="moisterizer.html" class="clickable">
+        <div class="roundbox">
+            <img src="moisterizer.png.jfif" alt="moisturizer image" width="200">
+            <div class="product-name">FACE MOISTERIZER</div>
+        </div>
+    </a>
+    <a href="hairwax.html" class="clickable">
+        <div class="roundbox">
+            <img src="hairwax.webp" alt="hair wax image" width="200" height="200">
+            <div class="product-name">HAIR WAX</div>
+        </div>
+    </a>
+</div>
+
+<br><br>
+<hr>
+<br>
+
+<center><h3><b>WOMEN COSMETICS</b></h3></center>
+<div style="display:flex; justify-content:center; gap:50px;">
+    <a href="lipstick.html" class="clickable">
+        <div class="roundbox">
+            <img src="lipstick.jfif" alt="lipstick image" width="200">
+            <div class="product-name">LIPSTICK</div>
+        </div>
+    </a>
+    <a href="nailpolish.html" class="clickable">
+        <div class="roundbox">
+            <img src="nailpolish.jfif" alt="nailpolish image" width="200">
+            <div class="product-name">NAIL POLISH</div>
+        </div>
+    </a>
+    <a href="eyeliner.html" class="clickable">
+        <div class="roundbox">
+            <img src="eyeliner.jpg" alt="eyeliner image" width="200">
+            <div class="product-name">EYE LINER</div>
+        </div>
+    </a>
+</div>
+
+<br>
+<footer>
+    <p><b>@COSMETIC PRODUCTS PVT LTD 2025.ALL RIGHTS RESERVED</b></p>
+</footer>
+
+</body>
+</html>
